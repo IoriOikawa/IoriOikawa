@@ -64,21 +64,27 @@ def typing_greeting(greeting: str) -> str:
 
 
 def banner_at(instant: datetime) -> str:
-    """Select the GIF and welcome together for an offset-aware instant."""
+    """Select the image and greeting for the same New York instant."""
     if instant.utcoffset() is None:
         raise ValueError("timestamp must include a timezone offset or Z")
     hour = instant.astimezone(NEW_YORK).hour
     if 5 <= hour < 9:
         scene, description = "goldsmiths_morning", "Morning at Goldsmiths, London"
-        greeting = "Good morning, welcome!"
     elif 9 <= hour < 17:
         scene, description = "new_york_daytime", "Daytime in New York"
-        greeting = "Good afternoon, welcome!"
     elif 17 <= hour < 21:
         scene, description = "cambridge_sunset", "Sunset in Cambridge, Massachusetts"
-        greeting = "Good evening, welcome!"
     else:
         scene, description = "los_angeles_midnight", "Midnight in Los Angeles"
+
+    # Daytime scenery starts at 09:00; an afternoon greeting starts at noon.
+    if 5 <= hour < 12:
+        greeting = "Good morning, welcome!"
+    elif 12 <= hour < 17:
+        greeting = "Good afternoon, welcome!"
+    elif 17 <= hour < 21:
+        greeting = "Good evening, welcome!"
+    else:
         greeting = "Hello, night owl!"
 
     asset = Path("asset_input") / f"{scene}.gif"

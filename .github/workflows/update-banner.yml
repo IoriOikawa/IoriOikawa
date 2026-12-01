@@ -2,10 +2,10 @@ name: Update profile banner
 
 on:
   schedule:
-    # Start three minutes after each New York scene boundary, with two retries.
-    - cron: '3,13,23 5,9,17,21 * * *'
+    # Check three minutes after each image or greeting change, with two retries.
+    - cron: '3,13,23 5,9,12,17,21 * * *'
       timezone: 'America/New_York'
-    # Recover a missed boundary update without checking every half hour all day.
+    # Recover missed updates without checking every half hour all day.
     - cron: '37 * * * *'
       timezone: 'America/New_York'
   workflow_dispatch:

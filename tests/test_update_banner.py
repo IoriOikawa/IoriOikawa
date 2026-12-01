@@ -101,12 +101,14 @@ class BannerCommandTests(unittest.TestCase):
     def test_accepts_explicit_non_utc_offset(self):
         self.assert_scene("2026-07-15T09:00:00-04:00", "new_york_daytime")
 
-    def test_greeting_matches_the_banner_at_each_time_boundary(self):
+    def test_greeting_and_image_follow_their_own_time_boundaries(self):
         for timestamp, asset, welcome in [
             ("2026-07-15T04:59:59-04:00", "los_angeles_midnight", "Hello, night owl!"),
             ("2026-07-15T05:00:00-04:00", "goldsmiths_morning", "Good morning, welcome!"),
             ("2026-07-15T08:59:59-04:00", "goldsmiths_morning", "Good morning, welcome!"),
-            ("2026-07-15T09:00:00-04:00", "new_york_daytime", "Good afternoon, welcome!"),
+            ("2026-07-15T09:00:00-04:00", "new_york_daytime", "Good morning, welcome!"),
+            ("2026-07-15T11:59:59-04:00", "new_york_daytime", "Good morning, welcome!"),
+            ("2026-07-15T12:00:00-04:00", "new_york_daytime", "Good afternoon, welcome!"),
             ("2026-07-15T16:59:59-04:00", "new_york_daytime", "Good afternoon, welcome!"),
             ("2026-07-15T17:00:00-04:00", "cambridge_sunset", "Good evening, welcome!"),
             ("2026-07-15T20:59:59-04:00", "cambridge_sunset", "Good evening, welcome!"),
@@ -119,7 +121,20 @@ class BannerCommandTests(unittest.TestCase):
                 for _, query in sources:
                     self.assertEqual(query["lines"][0].split(";")[0], welcome)
 
-    def test_workflow_checks_soon_after_each_actual_scene_change(self):
+    def test_winter_morning_greeting_continues_until_noon(self):
+        for timestamp, welcome in [
+            ("2026-12-01T14:00:00Z", "Good morning, welcome!"),
+            ("2026-12-01T16:59:59Z", "Good morning, welcome!"),
+            ("2026-12-01T17:00:00Z", "Good afternoon, welcome!"),
+        ]:
+            with self.subTest(timestamp=timestamp):
+                self.assert_scene(timestamp, "new_york_daytime")
+                sources = TypingSources(self.readme.read_text(encoding="utf-8")).sources
+                self.assertEqual(len(sources), 4)
+                for _, query in sources:
+                    self.assertEqual(query["lines"][0].split(";")[0], welcome)
+
+    def test_workflow_checks_soon_after_each_image_or_greeting_change(self):
         workflow = (ROOT / ".github/workflows/update-banner.yml").read_text()
         schedules = re.findall(
             r"^\s*- cron: ['\"]([^'\"]+)['\"]\s*\n"
@@ -150,7 +165,7 @@ class BannerCommandTests(unittest.TestCase):
                     self.assertTrue(
                         any(matches(cron, boundary + timedelta(minutes=delay))
                             for cron, _ in schedules for delay in range(1, 6)),
-                        "No scheduled check within five minutes after this scene changes",
+                        "No scheduled check within five minutes after this image or greeting changes",
                     )
 
     def test_typing_preserves_the_exact_sentences_and_groups_them_together(self):
