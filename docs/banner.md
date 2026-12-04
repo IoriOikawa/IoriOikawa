@@ -76,6 +76,26 @@ GitHub 的任务调度可能延迟或丢失，因此“切换后三分钟”是�
 
 GitHub 对公开仓库可能在 60 天无活动后停用定时任务；若任务停用，可在 Actions 中重新启用。
 
+## 独立备用触发
+
+cron-job.org 中的 **Profile banner — independent backup** 已启用，作为 GitHub 定时调度
+之外的备用触发。它在纽约时间每天 **05:08、09:08、12:08、17:08、21:08** 请求运行
+现有工作流，时区设置为 `America/New_York`，随夏令时调整。每天增加五次检查，
+加上原有 GitHub 定时检查，普通日期共计划检查 44 次。电脑关机不影响云端触发。
+
+任务使用 POST 请求
+`https://api.github.com/repos/IoriOikawa/IoriOikawa/actions/workflows/update-banner.yml/dispatches`，
+JSON 请求体为 `{"ref":"master"}`。工作流仍按实际执行时刻选择场景和问候，
+内容已经正确时退出，不产生重复提交。
+
+授权令牌保存在 cron-job.org 的 Authorization 请求头中，不放进仓库。
+使用只选择 `IoriOikawa/IoriOikawa` 仓库、授予 **Actions: Read and write** 权限的
+fine-grained token。令牌到期或被撤销时，需要在该服务中替换授权值并保存、试运行。
+
+备用触发不依赖 GitHub 的 `schedule`，但仍依赖 GitHub API 和 Actions 执行服务，
+不能绕过整个 Actions 平台的故障。cron-job.org 试运行成功表示请求被接受；
+还需在 GitHub Actions 中确认对应的 `workflow_dispatch` 运行成功。
+
 ## 本地运行和预览
 
 需要 Python 3.11 或更新版本及系统时区数据库，不需要安装 Python 包。
@@ -99,12 +119,13 @@ python3 scripts/update_banner.py --at '2026-07-15T23:00:00-04:00'
 更新一份 README 副本。脚本只更新 `time-banner:start` 和 `time-banner:end` 两条注释之间
 的内容；请保留这对标记。标记损坏、图片丢失或时间格式错误时，脚本会报错并停止写入。
 
-修改时段时，需要同时更新以下三处，并同步修改上方时间表：
+修改时段时，需要同时更新以下四处，并同步修改上方时间表：
 
 1. `scripts/update_banner.py` 中的图片或问候区间；两者分别判断。
 2. `.github/workflows/update-banner.yml` 中所有图片或问候的切换小时；当前为
    `3,13,23 5,9,12,17,21 * * *`，在各切换点后的第 3、13、23 分钟检查。
 3. `tests/test_update_banner.py` 中对应的时段、问候和冬夏时边界用例。
+4. cron-job.org 中备用任务的执行时刻；当前在各切换点后第 8 分钟请求运行工作流。
 
 工作流先测试，再更新和提交 README。只改 Python 而保留旧的预期时段，会使测试失败，
 后面的更新、提交步骤不会执行。测试还会检查图片或问候的实际切换点之后五分钟内是否安排了
