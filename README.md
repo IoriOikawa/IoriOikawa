@@ -11,19 +11,9 @@
 </p>
 <!-- time-banner:end -->
 
-<table>
-  <tr>
-    <td width="28%" align="center" valign="middle">
-      <img src="asset_input/omote_halloween-transparent.png" alt="Omote in her Halloween outfit" width="220">
-    </td>
-    <td width="44%" align="center" valign="middle">
-      <img src="asset_input/title-transparent.png" alt="Iori PaperNeko Oikawa" width="300">
-    </td>
-    <td width="28%" align="center" valign="middle">
-      <img src="asset_input/ura_halloween-transparent.png" alt="Ura in her Halloween outfit" width="220">
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="asset_input/paperneko_github_banner_worlds_compact.gif" alt="Iori paperNeko Oikawa — Omote, Iori, and Ura" width="960">
+</p>
 
 ## Projects
 
