@@ -30,7 +30,7 @@
   <picture>
     <source media="(max-width: 600px)" srcset="assets/projects/computer-architecture-l0/banner-mobile.png">
     <img src="assets/projects/computer-architecture-l0/banner-desktop.png"
-         alt="ComputerArchitecture-L0: A self-study library for computer architecture. Developing♡. CSCI260. View project."
+         alt="ComputerArchitecture-L0: A self-study library for computer architecture. Developing♡. ASM, LC-3, arm, RISC-V. View project."
          width="1200">
   </picture>
 </a>

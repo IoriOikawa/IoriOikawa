@@ -10,7 +10,7 @@
   <picture>
     <source media="(max-width: 600px)" srcset="../../../assets/projects/computer-architecture-l0/banner-mobile.png">
     <img src="../../../assets/projects/computer-architecture-l0/banner-desktop.png"
-         alt="ComputerArchitecture-L0: A self-study library for computer architecture. Developing♡. CSCI260. View project."
+         alt="ComputerArchitecture-L0: A self-study library for computer architecture. Developing♡. ASM, LC-3, arm, RISC-V. View project."
          width="1200">
   </picture>
 </a>
@@ -23,7 +23,7 @@
 - 说明：`A self-study library for computer architecture.`
 - 电脑横版上方：`TEACHING MATERIAL`。
 - 状态气泡：`Developing♡`。
-- 课程气泡：`CSCI260`。
+- 技术标签：`ASM`、`LC-3`、`arm`、`RISC-V`。
 - 入口：`View project`。
 - 链接：`https://github.com/IoriOikawa/ComputerArchitecture-L0`，不含末尾中文逗号。
 
@@ -43,7 +43,7 @@
   <picture>
     <source media="(max-width: 600px)" srcset="assets/projects/computer-architecture-l0/banner-mobile.png">
     <img src="assets/projects/computer-architecture-l0/banner-desktop.png"
-         alt="ComputerArchitecture-L0: A self-study library for computer architecture. Developing♡. CSCI260. View project."
+         alt="ComputerArchitecture-L0: A self-study library for computer architecture. Developing♡. ASM, LC-3, arm, RISC-V. View project."
          width="1200">
   </picture>
 </a>

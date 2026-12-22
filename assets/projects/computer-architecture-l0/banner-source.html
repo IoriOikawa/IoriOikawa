@@ -42,18 +42,22 @@
     .level { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: .92em; font-variant-numeric: slashed-zero; font-feature-settings: "zero" 1; letter-spacing: -1.6px; white-space: nowrap; }
     .description { margin: 0; color: #715d68; font-size: 38px; font-weight: 500; line-height: 1.5; letter-spacing: 1px; }
     .desktop .description { font-size: 32px; letter-spacing: 0; }
-    .footer { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: 20px; row-gap: 14px; }
     .tags { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .desktop .tags { flex-basis: 100%; }
+    .technology-tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .status { display: inline-block; padding: 6px 18px; border: 1.5px solid #e6b9bf; border-radius: 999px; background: #fff0f1; color: #a95765; font-size: 24px; line-height: 1.3; white-space: nowrap; }
-    .course { border-color: #e2d3be; background: #fbf5e8; color: #876850; }
-    .action { margin: 0; color: #876850; font-size: 28px; font-weight: 600; white-space: nowrap; }
+    .technology { border-color: #e2d3be; background: #fbf5e8; color: #876850; }
+    .action { margin: 0 0 0 auto; color: #876850; font-size: 28px; font-weight: 600; white-space: nowrap; }
     .action span { display: inline-block; margin-left: 16px; }
     .mobile .eyebrow { display: none; }
     .mobile h1 { margin-bottom: 16px; font-size: 42px; letter-spacing: -0.8px; }
     .mobile .description { font-size: 38px; line-height: 1.6; letter-spacing: 0; }
-    .mobile .footer { flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 22px; }
-    .mobile .status { font-size: 28px; padding: 7px 12px; }
-    .mobile .action { font-size: 30px; }
+    .mobile .footer { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 16px; }
+    .mobile .tags { width: 100%; gap: 8px; }
+    .mobile .technology-tags { width: 100%; }
+    .mobile .status { font-size: 24px; padding: 5px 12px; }
+    .mobile .action { margin-left: 0; }
     .banner[hidden] { display: none; }
   </style>
 </head>
@@ -64,7 +68,7 @@
       <p class="eyebrow">TEACHING MATERIAL</p>
       <h1>Computer<wbr>Architecture<span class="level">-L0</span></h1>
       <p class="description">A self-study library for computer architecture.</p>
-      <div class="footer"><div class="tags"><span class="status">Developing♡</span><span class="status course">CSCI260</span></div><p class="action">View project<span>→</span></p></div>
+      <div class="footer"><div class="tags"><span class="status">Developing♡</span><div class="technology-tags"><span class="status technology">ASM</span><span class="status technology">LC-3</span><span class="status technology">arm</span><span class="status technology">RISC-V</span></div></div><p class="action">View project<span>→</span></p></div>
     </div>
   </section>
   <section class="banner mobile" id="mobile" aria-label="ComputerArchitecture-L0 mobile banner: A self-study library for computer architecture.">
@@ -73,7 +77,7 @@
       <p class="eyebrow">TEACHING MATERIAL</p>
       <h1>Computer<wbr>Architecture<span class="level">-L0</span></h1>
       <p class="description">A self-study library for computer architecture.</p>
-      <div class="footer"><div class="tags"><span class="status">Developing♡</span><span class="status course">CSCI260</span></div><p class="action">View project<span>→</span></p></div>
+      <div class="footer"><div class="tags"><span class="status">Developing♡</span><div class="technology-tags"><span class="status technology">ASM</span><span class="status technology">LC-3</span><span class="status technology">arm</span><span class="status technology">RISC-V</span></div></div><p class="action">View project<span>→</span></p></div>
     </div>
   </section>
   <script>
