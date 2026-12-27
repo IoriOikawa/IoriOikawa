@@ -1,5 +1,5 @@
 <!-- time-banner:start -->
-![Morning at Goldsmiths, London; scenes follow New York time](asset_input/goldsmiths_morning.gif)
+![Daytime in New York; scenes follow New York time](asset_input/new_york_daytime.gif)
 
 <p align="center">
   <picture>
